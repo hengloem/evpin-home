@@ -1,0 +1,225 @@
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">{{ i18n.t().hero.tag }}</div>
+    <h1>
+      {{ i18n.t().hero.titleLine1 }}<br />
+      <span class="accent">{{ i18n.t().hero.titleAccent }}</span><br />
+      {{ i18n.t().hero.titleLine3 }}
+    </h1>
+    <p class="hero-sub">{{ i18n.t().hero.sub }}</p>
+    <p class="hero-khmer">{{ i18n.t().hero.secondaryLine }}</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#download">{{ i18n.t().hero.ctaPrimary }}</a>
+      <a class="btn-secondary" href="#finder">{{ i18n.t().hero.ctaSecondary }}</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-orb orb-1" aria-hidden="true"></div>
+    <div class="hero-orb orb-2" aria-hidden="true"></div>
+
+    <!-- Floating Live Badges -->
+    <div class="float-badge badge-top" aria-hidden="true">
+      <span class="fb-dot"></span>
+      <div>
+        <strong>{{ stationsService.totalStations() }}+</strong>
+        <small>{{ i18n.lang() === 'km' ? 'ស្ថានីយ៍ផ្ទាល់' : 'Live Stations' }}</small>
+      </div>
+    </div>
+
+    <div class="float-badge badge-bottom" aria-hidden="true">
+      <span class="fb-icon">🇰🇭</span>
+      <div>
+        <strong>{{ stationsService.totalRegions() }} {{ i18n.lang() === 'km' ? 'ខេត្ត-ក្រុង' : 'Provinces' }}</strong>
+        <small>EN · ខ្មែរ</small>
+      </div>
+    </div>
+
+    <!-- Interactive Phone Hardware Frame -->
+    <div class="phone-frame" role="region" aria-label="EVPin interactive app preview">
+      <div class="phone-side-btn btn-vol-1" aria-hidden="true"></div>
+      <div class="phone-side-btn btn-vol-2" aria-hidden="true"></div>
+      <div class="phone-side-btn btn-power" aria-hidden="true"></div>
+
+      <div class="phone-screen">
+        <!-- iOS Status Bar + Dynamic Island -->
+        <div class="phone-statusbar" aria-hidden="true">
+          <span class="sb-time">9:41</span>
+          <div class="dynamic-island">
+            <span class="di-cam"></span>
+          </div>
+          <div class="sb-icons">
+            <span>5G</span>
+            <span class="sb-bat"><i></i></span>
+          </div>
+        </div>
+
+        <!-- TAB 1: LIVE MAP -->
+        @if (activeTab() === 'map') {
+          <div class="phone-map-bg" aria-hidden="true">
+            <div class="map-road" style="width: 2px; height: 100%; left: 50%; top: 0"></div>
+            <div class="map-road" style="width: 100%; height: 2px; left: 0; top: 45%"></div>
+            <div class="map-road" style="width: 65%; height: 1px; left: 10%; top: 65%"></div>
+            <div class="map-road" style="width: 1px; height: 50%; left: 26%; top: 30%"></div>
+            <div class="map-road" style="width: 1px; height: 42%; left: 74%; top: 20%"></div>
+            <div class="map-radar"></div>
+          </div>
+
+          <div class="phone-topbar">
+            <div class="phone-topbar-title">
+              <img src="evpin-logo.png" alt="" height="16" />
+              <span>EVPin — Cambodia</span>
+            </div>
+            <div class="phone-search">{{ i18n.t().hero.phoneSearch }}</div>
+          </div>
+
+          @for (pin of phonePins(); track pin.station.id; let i = $index) {
+            <button
+              type="button"
+              class="station-pin"
+              [class]="pin.cls"
+              [class.active-pin]="activePinIndex() % phonePins().length === i"
+              [attr.aria-label]="pin.station.name"
+              (click)="selectPin(i)"
+            >
+              <span
+                class="pin-dot"
+                [style.background]="pin.color"
+                [style.box-shadow]="'0 0 12px ' + pin.color"
+              ></span>
+              <span class="pin-label">
+                ⚡ {{ pin.station.kw > 0 ? pin.station.kw + 'kW' : 'EV' }}
+              </span>
+            </button>
+          }
+
+          @if (activePin(); as pin) {
+            <div class="phone-card">
+              <div class="phone-card-head">
+                <span class="pc-dot" [style.background]="pin.color"></span>
+                <div class="phone-card-name">{{ pin.station.name }}</div>
+              </div>
+              <div class="phone-card-sub">
+                {{ pin.station.operator }} · {{ pin.station.region }}
+              </div>
+              <div class="phone-card-info">
+                <div class="info-pill pill-power" [style.color]="pin.color">
+                  {{ pin.station.kw > 0 ? pin.station.kw + ' kW' : 'AC/DC' }}
+                </div>
+                <div class="info-pill pill-blue">{{ pin.station.hours }}</div>
+                <div class="info-pill pill-green">{{ pin.station.dist }}</div>
+              </div>
+              <button type="button" class="phone-card-btn" (click)="navigateToActive()">
+                {{ i18n.t().hero.phoneNavigate }}
+              </button>
+            </div>
+          }
+        }
+
+        <!-- TAB 2: LIVE CHARGING SESSION -->
+        @if (activeTab() === 'charge') {
+          <div class="phone-subscreen charge-screen">
+            <div class="subscreen-eyebrow">
+              <span class="live-dot"></span>
+              {{ i18n.lang() === 'km' ? 'កំពុងសាកថ្មផ្ទាល់' : 'Live Session Active' }}
+            </div>
+            <div class="subscreen-title">BKK DC Fast Hub</div>
+
+            <div class="charge-ring-wrap">
+              <svg viewBox="0 0 120 120" class="charge-ring">
+                <circle cx="60" cy="60" r="50" class="ring-track" />
+                <circle cx="60" cy="60" r="50" class="ring-fill" />
+              </svg>
+              <div class="charge-ring-center">
+                <strong>78%</strong>
+                <span>118 kW</span>
+              </div>
+            </div>
+
+            <div class="charge-metrics">
+              <div class="cm-box">
+                <small>{{ i18n.lang() === 'km' ? 'ថាមពល' : 'Energy' }}</small>
+                <strong>42.6 kWh</strong>
+              </div>
+              <div class="cm-box">
+                <small>{{ i18n.lang() === 'km' ? 'រយៈពេល' : 'Duration' }}</small>
+                <strong>24 min</strong>
+              </div>
+              <div class="cm-box">
+                <small>{{ i18n.lang() === 'km' ? 'តម្លៃ' : 'Est. Cost' }}</small>
+                <strong>$11.90</strong>
+              </div>
+            </div>
+
+            <button type="button" class="phone-card-btn" (click)="selectTab('map')">
+              {{ i18n.lang() === 'km' ? 'មើលស្ថានីយ៍លើផែនទី →' : 'View Stations on Map →' }}
+            </button>
+          </div>
+        }
+
+        <!-- TAB 3: DRIVER COMMUNITY -->
+        @if (activeTab() === 'community') {
+          <div class="phone-subscreen community-screen">
+            <div class="subscreen-eyebrow">
+              💬 {{ i18n.lang() === 'km' ? 'សហគមន៍អ្នកបើកបរ EV' : 'EV Driver Community' }}
+            </div>
+            <div class="subscreen-title">
+              {{ i18n.lang() === 'km' ? 'ការវាយតម្លៃថ្មីៗ' : 'Recent Reviews' }}
+            </div>
+
+            <div class="review-stack">
+              @for (rev of reviews(); track rev.user) {
+                <div class="review-card">
+                  <div class="rev-top">
+                    <strong>{{ rev.user }}</strong>
+                    <span class="rev-stars">{{ rev.stars }}</span>
+                  </div>
+                  <div class="rev-station">📍 {{ rev.station }} · {{ rev.time }}</div>
+                  <p>{{ rev.text }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Interactive Bottom Tabbar -->
+        <div class="phone-tabbar" role="tablist" aria-label="Preview screens">
+          <button
+            type="button"
+            role="tab"
+            class="tab-icon"
+            [class.active]="activeTab() === 'map'"
+            [attr.aria-selected]="activeTab() === 'map'"
+            (click)="selectTab('map')"
+          >
+            🗺️<span>{{ i18n.lang() === 'km' ? 'ផែនទី' : 'Map' }}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab-icon"
+            [class.active]="activeTab() === 'charge'"
+            [attr.aria-selected]="activeTab() === 'charge'"
+            (click)="selectTab('charge')"
+          >
+            ⚡<span>{{ i18n.lang() === 'km' ? 'សាកថ្ម' : 'Charge' }}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab-icon"
+            [class.active]="activeTab() === 'community'"
+            [attr.aria-selected]="activeTab() === 'community'"
+            (click)="selectTab('community')"
+          >
+            💬<span>{{ i18n.lang() === 'km' ? 'សហគមន៍' : 'Community' }}</span>
+          </button>
+        </div>
+
+        <div class="phone-home-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,190 @@
+<section class="finder-section" id="finder">
+  <div class="finder-head">
+    <div>
+      <div class="section-tag">
+        {{ i18n.t().finder.tag }}
+        @if (stationsService.isLive()) {
+          <span class="live-badge">{{ i18n.t().finder.liveBadge }}</span>
+        }
+      </div>
+      <h2 class="section-title">
+        {{ i18n.t().finder.titleLine1 }}<br />{{ i18n.t().finder.titleLine2 }}
+      </h2>
+    </div>
+    <p class="section-sub">{{ i18n.t().finder.sub }}</p>
+  </div>
+
+  <!-- REDESIGNED UNIFIED EXPLORER SHELL -->
+  <div class="finder-wrapper">
+    <!-- TOP FILTER TOOLBAR -->
+    <div class="finder-toolbar">
+      <div class="toolbar-row-primary">
+        <div class="finder-search-box">
+          <svg class="search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            [placeholder]="i18n.t().finder.searchPlaceholder"
+            [attr.aria-label]="i18n.t().finder.searchPlaceholder"
+            [value]="query()"
+            (input)="onSearch($event)"
+          />
+        </div>
+
+        <div class="toolbar-select-wrap">
+          <select
+            class="region-select"
+            [attr.aria-label]="i18n.t().finder.regionLabel"
+            [value]="activeRegion()"
+            (change)="onRegionSelect($event)"
+          >
+            <option value="all">
+              {{ i18n.t().finder.allProvinces }} ({{ stationsService.totalStations() }})
+            </option>
+            @for (r of regionOptions(); track r.name) {
+              <option [value]="r.name">
+                {{ i18n.lang() === 'km' && r.khmer ? r.khmer + ' (' + r.name + ')' : r.name }} ({{ r.count }})
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="toolbar-slider-wrap">
+          <label for="radius">
+            <span>{{ i18n.t().finder.distanceLabel }}</span>
+            <strong>{{ radius() >= radiusMax ? i18n.t().finder.allCambodia : radius() + ' km' }}</strong>
+          </label>
+          <input
+            id="radius"
+            type="range"
+            class="radius-slider"
+            step="10"
+            [min]="radiusMin"
+            [max]="radiusMax"
+            [value]="radius()"
+            [style.--pct]="radiusPct()"
+            (input)="onRadius($event)"
+          />
+        </div>
+      </div>
+
+      <div class="toolbar-row-pills">
+        <div class="filter-pills" role="group" [attr.aria-label]="i18n.t().finder.chargerTypeLabel">
+          @for (f of i18n.t().finder.typeFilters; track f.value) {
+            <button
+              type="button"
+              class="filter-pill"
+              [class.active]="activeType() === f.value"
+              [attr.aria-pressed]="activeType() === f.value"
+              (click)="setType(f.value)"
+            >
+              {{ f.label }}
+            </button>
+          }
+        </div>
+
+        <div class="quick-regions" role="group" [attr.aria-label]="i18n.t().finder.regionLabel">
+          @for (r of quickRegions(); track r.name) {
+            <button
+              type="button"
+              class="region-mini-pill"
+              [class.active]="activeRegion() === r.name"
+              (click)="setRegion(activeRegion() === r.name ? 'all' : r.name)"
+            >
+              {{ i18n.lang() === 'km' && r.khmer ? r.khmer : r.name }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- SPLIT STAGE: EQUAL-HEIGHT STATION LIST + LEAFLET MAP -->
+    <div class="finder-stage">
+      <aside class="finder-list-pane" aria-label="Charging stations list">
+        <div class="list-pane-header">
+          <div class="results-count" aria-live="polite">
+            @if (stationsService.loading()) {
+              {{ i18n.t().finder.loading }}
+            } @else {
+              <strong>{{ filteredStations().length }}</strong>
+              {{
+                filteredStations().length === 1
+                  ? i18n.t().finder.stationSingular
+                  : i18n.t().finder.stationPlural
+              }}
+              {{ i18n.t().finder.foundSuffix }}
+            }
+          </div>
+
+          @if (hasActiveFilters()) {
+            <button type="button" class="reset-btn" (click)="resetFilters()">
+              {{ i18n.lang() === 'km' ? 'កំណត់ឡើងវិញ' : 'Reset' }}
+            </button>
+          }
+        </div>
+
+        @if (filteredStations().length) {
+          <div class="station-list">
+            @for (s of filteredStations(); track s.id) {
+              <button
+                type="button"
+                class="station-card"
+                [class.selected]="selectedId() === s.id"
+                [style.--accent]="typeColor[s.type]"
+                [attr.data-id]="s.id"
+                (click)="select(s.id)"
+              >
+                <div class="sc-top">
+                  <span class="sc-dot" [style.background]="typeColor[s.type]"></span>
+                  <div class="sc-title-wrap">
+                    <h4>{{ s.name }}</h4>
+                    <div class="sc-sub">{{ s.operator }} · {{ s.region }}</div>
+                  </div>
+                  <span class="sc-dist">{{ s.dist }}</span>
+                </div>
+
+                <div class="sc-meta">
+                  <span class="sm-pill" [class]="typeClass[s.type]">
+                    {{ typeLabel(s.type, s.kw) }}
+                  </span>
+                  <span class="sm-pill sp-gray">{{ s.price }}</span>
+                  @if (s.verified) {
+                    <span class="sm-pill sp-green">{{ i18n.t().finder.verified }}</span>
+                  }
+                </div>
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="no-results">
+            <div class="nr-icon" aria-hidden="true">🔌</div>
+            <p>{{ i18n.t().finder.noResultsLine1 }}<br />{{ i18n.t().finder.noResultsLine2 }}</p>
+            @if (hasActiveFilters()) {
+              <button type="button" class="reset-btn" (click)="resetFilters()">
+                {{ i18n.lang() === 'km' ? 'បង្ហាញស្ថានីយ៍ទាំងអស់' : 'Show all stations' }}
+              </button>
+            }
+          </div>
+        }
+      </aside>
+
+      <div class="finder-map-panel">
+        <div
+          #leafletMap
+          class="leaflet-map-host"
+          [class.dark-map-tiles]="theme.theme() === 'dark' && !isSatellite()"
+          aria-label="Interactive Leaflet EV charging map of Cambodia"
+        ></div>
+
+        <div class="map-legend" aria-hidden="true">
+          <span class="leg-item"><i style="background: #ef4444"></i>120kW+</span>
+          <span class="leg-item"><i style="background: #3b82f6"></i>60kW+</span>
+          <span class="leg-item"><i style="background: #1aff8c"></i>22kW+</span>
+          <span class="leg-item"><i style="background: #a855f7"></i>AC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

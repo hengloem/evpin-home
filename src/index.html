@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>EVPin — Cambodia EV Charging Station Network &amp; Mobility Platform</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="EVPin connects electric vehicle drivers across Cambodia to 280+ verified EV charging stations across all provinces — fast, operator-neutral, privacy-first, and bilingual in Khmer and English."
+    />
+    <meta
+      name="keywords"
+      content="EVPin, EV charging Cambodia, electric vehicle Cambodia, charging station Phnom Penh, Siem Reap EV charger, Sihanoukville EV charging, CCS2, GB/T, ស្ថានីយ៍សាកថ្មរថយន្តអគ្គិសនីកម្ពុជា"
+    />
+    <meta name="author" content="Heng LOEM — EVPin" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('evpin_home_theme');
+          var resolved = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.style.colorScheme = resolved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', resolved === 'light' ? '#f6f8f6' : '#0a0a0a');
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="canonical" href="https://home.evpin.site/" />
+    <link rel="alternate" hreflang="en" href="https://home.evpin.site/" />
+    <link rel="alternate" hreflang="km" href="https://home.evpin.site/" />
+    <link rel="alternate" hreflang="x-default" href="https://home.evpin.site/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EVPin" />
+    <meta property="og:url" content="https://home.evpin.site/" />
+    <meta property="og:title" content="EVPin — Cambodia EV Charging Station Network" />
+    <meta
+      property="og:description"
+      content="Find your charge. Drive further. Discover 280+ EV charging stations across Cambodia with live kW power, pricing, and bilingual Khmer/English navigation."
+    />
+    <meta property="og:image" content="https://home.evpin.site/evpin-og.png" />
+    <meta property="og:image:alt" content="EVPin — EV Charging Cambodia" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="km_KH" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EVPin — Cambodia EV Charging Station Network" />
+    <meta
+      name="twitter:description"
+      content="Discover 280+ EV charging stations across Cambodia — fast, reliable, and bilingual in Khmer &amp; English."
+    />
+    <meta name="twitter:image" content="https://home.evpin.site/evpin-og.png" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="evpin-icon.png" />
+
+    <!-- Fonts: Syne, DM Sans, Kantumruy Pro (Khmer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://home.evpin.site/#organization",
+            "name": "EVPin",
+            "url": "https://home.evpin.site/",
+            "logo": "https://home.evpin.site/evpin-logo.png",
+            "founder": {
+              "@type": "Person",
+              "name": "Heng LOEM"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Cambodia"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "corporate partnerships",
+              "email": "partners@evpin.site",
+              "availableLanguage": ["English", "Khmer"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://home.evpin.site/#website",
+            "url": "https://home.evpin.site/",
+            "name": "EVPin — EV Charging Cambodia",
+            "publisher": { "@id": "https://home.evpin.site/#organization" },
+            "inLanguage": ["en", "km"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "EVPin",
+            "operatingSystem": "iOS, Android, Web",
+            "applicationCategory": "NavigationApplication",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "EV charging station finder and mobility network across Cambodia."
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

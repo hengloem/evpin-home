@@ -1,0 +1,327 @@
+/* ============================================================
+   EVPin — global design tokens (Dark + Light), scrollbar & shared styles
+   ============================================================ */
+:root,
+[data-theme='dark'] {
+  --black: #0a0a0a;
+  --surface-alt: #050505;
+  --white: #f7f5ef;
+  --green: #1aff8c;
+  --green-dim: #0db862;
+  --green-on-accent: #0a0a0a;
+  --blue: #3b82f6;
+  --red: #ef4444;
+  --purple: #a855f7;
+  --yellow: #facc15;
+  --card-bg: #111210;
+  --card-hover: #161614;
+  --input-bg: #0b0c0a;
+  --popup-bg: rgba(10, 10, 10, 0.97);
+  --nav-bg: rgba(10, 10, 10, 0.85);
+  --nav-bg-scrolled: rgba(10, 10, 10, 0.95);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-muted: #737373;
+  --text-secondary: #a3a3a3;
+  --subtle-bg: rgba(255, 255, 255, 0.05);
+  --scrollbar-track: #0b0c0b;
+  --scrollbar-thumb: rgba(26, 255, 140, 0.28);
+  --scrollbar-thumb-hover: rgba(26, 255, 140, 0.55);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-khmer: 'Kantumruy Pro', sans-serif;
+}
+
+[data-theme='light'] {
+  --black: #f6f8f6;
+  --surface-alt: #edf2ee;
+  --white: #0f1713;
+  --green: #009e52;
+  --green-dim: #007d40;
+  --green-on-accent: #ffffff;
+  --blue: #2563eb;
+  --red: #dc2626;
+  --purple: #7c3aed;
+  --yellow: #ca8a04;
+  --card-bg: #ffffff;
+  --card-hover: #f3f7f4;
+  --input-bg: #f8faf8;
+  --popup-bg: rgba(255, 255, 255, 0.97);
+  --nav-bg: rgba(246, 248, 246, 0.86);
+  --nav-bg-scrolled: rgba(246, 248, 246, 0.96);
+  --border: rgba(15, 23, 19, 0.09);
+  --border-strong: rgba(15, 23, 19, 0.18);
+  --text-muted: #64746c;
+  --text-secondary: #3f4f47;
+  --subtle-bg: rgba(15, 23, 19, 0.05);
+  --scrollbar-track: #e8eee9;
+  --scrollbar-thumb: rgba(0, 158, 82, 0.35);
+  --scrollbar-thumb-hover: rgba(0, 158, 82, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* ---- Custom Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Noise overlay (dark mode subtle texture) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+[data-theme='light'] body::before {
+  opacity: 0.12;
+}
+
+button {
+  font: inherit;
+}
+
+.khmer {
+  font-family: var(--font-khmer);
+}
+
+/* Khmer typography tuning (Kantumruy Pro) */
+body.lang-km {
+  font-family: var(--font-khmer), var(--font-body);
+}
+body.lang-km h1,
+body.lang-km h2,
+body.lang-km h3,
+body.lang-km h4,
+body.lang-km .section-title,
+body.lang-km .section-tag,
+body.lang-km .btn-primary,
+body.lang-km .btn-secondary {
+  font-family: var(--font-khmer), var(--font-display);
+  letter-spacing: 0 !important;
+  line-height: 1.35;
+}
+
+/* ---- Sections ---- */
+section {
+  padding: 100px 48px;
+}
+
+.section-tag {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--green);
+}
+.section-tag.center {
+  justify-content: center;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 500px;
+  font-weight: 300;
+}
+
+/* ---- Buttons ---- */
+.btn-primary,
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--green-on-accent);
+  border: none;
+  font-weight: 700;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+  box-shadow: 0 0 36px rgba(26, 255, 140, 0.2);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 0 54px rgba(26, 255, 140, 0.35);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border-strong);
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-secondary:hover {
+  border-color: var(--green);
+  background: var(--subtle-bg);
+}
+
+/* ---- Small pills (finder + popup) ---- */
+.sm-pill {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.sp-red { background: rgba(239, 68, 68, 0.14); color: var(--red); }
+.sp-blue { background: rgba(59, 130, 246, 0.14); color: var(--blue); }
+.sp-green { background: rgba(26, 255, 140, 0.14); color: var(--green); }
+.sp-purple { background: rgba(168, 85, 247, 0.14); color: var(--purple); }
+.sp-gray { background: var(--subtle-bg); color: var(--text-muted); }
+
+/* ---- Animations ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  section { padding: 64px 24px; }
+}
+
+/* ---- Leaflet Map Theme Overrides (from evpin-admin) ---- */
+.leaflet-container {
+  font-family: var(--font-body), var(--font-khmer), sans-serif !important;
+  background: var(--card-bg);
+}
+.leaflet-map-host.dark-map-tiles .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+.leaflet-popup-content-wrapper {
+  background: var(--popup-bg);
+  color: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  padding: 4px;
+}
+.leaflet-popup-tip {
+  background: var(--popup-bg);
+}
+.leaflet-popup-close-button {
+  color: var(--text-muted) !important;
+}
+.leaflet-popup-close-button:hover {
+  color: var(--white) !important;
+}
+.leaflet-popup-content {
+  font-family: var(--font-body), var(--font-khmer), sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 10px 14px;
+}
+.leaflet-bar a {
+  background-color: var(--card-bg) !important;
+  color: var(--white) !important;
+  border-bottom-color: var(--border) !important;
+}
+.leaflet-bar a:hover {
+  background-color: var(--card-hover) !important;
+  color: var(--green) !important;
+}
+.leaflet-control-layers {
+  background: var(--card-bg) !important;
+  color: var(--white) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+}
+.leaflet-control-attribution {
+  background: var(--nav-bg) !important;
+  color: var(--text-muted) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--green) !important;
+}

@@ -1,0 +1,66 @@
+<nav [class.scrolled]="scrolled()" [class.open]="menuOpen()" aria-label="Main">
+  <a class="nav-logo" href="#" aria-label="EVPin home">
+    <img src="evpin-logo.png" alt="EVPin" height="40" />
+    <span>EVPin</span>
+  </a>
+
+  <ul class="nav-links" id="nav-menu">
+    @for (link of i18n.t().nav.links; track link.href) {
+      <li><a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a></li>
+    }
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button
+        type="button"
+        [class.active]="i18n.lang() === 'en'"
+        [attr.aria-pressed]="i18n.lang() === 'en'"
+        (click)="i18n.setLang('en')"
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        class="khmer"
+        [class.active]="i18n.lang() === 'km'"
+        [attr.aria-pressed]="i18n.lang() === 'km'"
+        (click)="i18n.setLang('km')"
+      >
+        ខ្មែរ
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+      [title]="theme.theme() === 'dark' ? 'Light mode' : 'Dark mode'"
+      (click)="theme.toggle()"
+    >
+      @if (theme.theme() === 'dark') {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      } @else {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      }
+    </button>
+
+    <a class="nav-cta" href="#download" (click)="closeMenu()">{{ i18n.t().nav.cta }}</a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-controls="nav-menu"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
