@@ -72,6 +72,7 @@ Single source of truth for visual identity, color tokens, typography, assets, an
 
 | Role | Font Family | Weights | Usage |
 | --- | --- | --- | --- |
+| **Logo / Wordmark** | `GN Koharu Iro Sun Ray` | Regular | `EVPIN` text wordmark inside the brand logo (`evpin-logo.png`, `evpin-icon.png`) |
 | **Display / Headings** | `Syne` | `700`, `800` | Page titles, hero headlines, KPI values, primary buttons |
 | **Body / UI** | `DM Sans` | `300`, `400`, `500`, `600`, `700` | Body copy, tables, controls, labels |
 | **Khmer (Bilingual)** | `Kantumruy Pro` | `300`, `400`, `500`, `600`, `700` | All Khmer UI text (`lang="km"`). Always set `letter-spacing: 0` and `line-height: 1.35` on Khmer headings. |
