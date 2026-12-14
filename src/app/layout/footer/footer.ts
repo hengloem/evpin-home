@@ -21,7 +21,7 @@ import { I18nService } from '../../i18n/i18n.service';
         <div class="footer-copy">© {{ year }} {{ i18n.t().footer.rights }}</div>
         <div class="footer-credit">
           {{ i18n.lang() === 'km' ? 'អភិវឌ្ឍដោយ' : 'Developed by' }}
-          <strong>Heng LOEM</strong>
+          <strong><a href="https://loemheng.com/home" target="_blank" rel="noopener noreferrer">Heng LOEM</a></strong>
         </div>
       </div>
     </footer>
@@ -47,10 +47,10 @@ import { I18nService } from '../../i18n/i18n.service';
       gap: 10px;
       text-decoration: none;
       color: var(--white);
-      font-family: var(--font-display);
-      font-weight: 800;
+      font-family: var(--font-brand);
+      font-weight: 400;
       font-size: 18px;
-      letter-spacing: -0.4px;
+      letter-spacing: 0.02em;
     }
     .footer-logo img {
       height: 38px;
@@ -84,6 +84,14 @@ import { I18nService } from '../../i18n/i18n.service';
     .footer-credit strong {
       color: var(--white);
       font-weight: 600;
+    }
+    .footer-credit a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-credit a:hover {
+      color: var(--green);
     }
     @media (max-width: 900px) {
       footer {

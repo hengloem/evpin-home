@@ -1,6 +1,14 @@
 /* ============================================================
    EVPin — global design tokens (Dark + Light), scrollbar & shared styles
    ============================================================ */
+@font-face {
+  font-family: 'GN Koharu Iro Sun Ray';
+  src: url('/fonts/GN-Koharuiro_Sunray.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root,
 [data-theme='dark'] {
   --black: #0a0a0a;
@@ -28,6 +36,7 @@
   --scrollbar-thumb: rgba(26, 255, 140, 0.28);
   --scrollbar-thumb-hover: rgba(26, 255, 140, 0.55);
 
+  --font-brand: 'GN Koharu Iro Sun Ray', 'Syne', sans-serif;
   --font-display: 'Syne', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --font-khmer: 'Kantumruy Pro', sans-serif;
@@ -117,6 +126,12 @@ body::before {
 
 button {
   font: inherit;
+}
+
+.brand-wordmark {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .khmer {

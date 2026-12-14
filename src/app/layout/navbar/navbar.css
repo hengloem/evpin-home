@@ -24,10 +24,10 @@ nav.scrolled {
   gap: 10px;
   text-decoration: none;
   color: var(--white);
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-brand);
+  font-weight: 400;
   font-size: 20px;
-  letter-spacing: -0.5px;
+  letter-spacing: 0.02em;
 }
 .nav-logo img {
   height: 40px;

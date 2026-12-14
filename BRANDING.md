@@ -101,6 +101,6 @@ Canonical icon and logo files are shared across all three repositories:
 
 | Repo | Primary Token File | Fonts Loaded |
 | --- | --- | --- |
-| `evpin-home` | `src/styles.css` | Google Fonts (`Syne`, `DM Sans`, `Kantumruy Pro`) |
+| `evpin-home` | `src/styles.css` | Self-hosted (`GN Koharu Iro Sun Ray`), Google Fonts (`Syne`, `DM Sans`, `Kantumruy Pro`) |
 | `evpin-admin` | `src/styles/_theme.scss`, `src/styles/_components.scss`, `src/styles/_layout-enhanced.scss` | Google Fonts (`Syne`, `DM Sans`, `Kantumruy Pro`) |
 | `evpin` (`webportal`, `android-app`, `ios-app`) | `contexts/ThemeContext.tsx`, `contexts/TranslationContext.tsx`, `app/_layout.tsx` | `@expo-google-fonts/syne`, `@expo-google-fonts/dm-sans`, `@expo-google-fonts/kantumruy-pro` |

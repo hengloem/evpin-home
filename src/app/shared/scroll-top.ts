@@ -7,6 +7,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
       type="button"
       class="scroll-top-btn"
       [class.visible]="visible()"
+      [style.--footer-offset.px]="footerOffset()"
       aria-label="Scroll to top"
       title="Back to top"
       (click)="scrollToTop()"
@@ -20,7 +21,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
     .scroll-top-btn {
       position: fixed;
       right: 24px;
-      bottom: 24px;
+      bottom: calc(24px + var(--footer-offset, 0px));
       z-index: 850;
       width: 46px;
       height: 46px;
@@ -51,20 +52,32 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
     @media (max-width: 600px) {
       .scroll-top-btn {
         right: 16px;
-        bottom: 16px;
+        bottom: calc(16px + var(--footer-offset, 0px));
         width: 42px;
         height: 42px;
       }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(window:scroll)': 'onScroll()' },
+  host: {
+    '(window:scroll)': 'updatePosition()',
+    '(window:resize)': 'updatePosition()',
+  },
 })
 export class ScrollTop {
   protected readonly visible = signal(false);
+  protected readonly footerOffset = signal(0);
 
-  onScroll(): void {
+  updatePosition(): void {
     this.visible.set(window.scrollY > 400);
+
+    const footer = document.querySelector('footer');
+    if (footer) {
+      const overlap = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+      this.footerOffset.set(Math.round(overlap));
+    } else {
+      this.footerOffset.set(0);
+    }
   }
 
   scrollToTop(): void {
